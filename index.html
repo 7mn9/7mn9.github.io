@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+
+  <link rel="stylesheet" href="colors.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7mn9</title>
+  <meta name="description" content="Welcome to 7mn9's page">
+  <meta name="theme-color" content="#e4e4e4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ranobe-pop.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="paint.js"></script>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav" aria-label="ページ内">
+      <a href="#about">プロフィール</a>
+      <a href="#works">つくったソフト</a>
+      <a href="#memo">備忘録</a>
+      <a href="#links" data-needs-links hidden>リンク</a>
+    </nav>
+
+    <h1 class="stage">
+      <span class="cut" role="img" aria-label="7mn9">
+        <span class="strip s1"></span>
+        <span class="strip s2"></span>
+        <span class="strip s3"></span>
+        <span class="strip s4"></span>
+        <span class="strip s5"></span>
+      </span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="shout" lang="zh-Hans">GitHub你好<svg class="heart" viewBox="0 0 100 92" role="img" aria-label="ハート"><path d="M50 92 L6 47 C-6 32 0 6 22 1 C36 -2 46 6 50 18 C55 5 66 -2 80 1 C101 6 106 32 93 48 Z"/></svg><br>世界你好<svg class="heart" viewBox="0 0 100 92" role="img" aria-label="ハート"><path d="M50 92 L6 47 C-6 32 0 6 22 1 C36 -2 46 6 50 18 C55 5 66 -2 80 1 C101 6 106 32 93 48 Z"/></svg></p>
+      <button class="recut" type="button" hidden>ロゴを切り直す</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="posters">
+      <div class="wall">
+        <button class="poster p1" type="button"><img data-paint="art-1" alt="「7」のポスター" width="1200" height="1200"></button>
+        <button class="poster p2" type="button"><img data-paint="art-2" alt="「m」のポスター" width="1200" height="1200"></button>
+        <button class="poster p3" type="button"><img data-paint="art-3" alt="「n」のポスター" width="1200" height="1200"></button>
+        <button class="poster p4" type="button"><img data-paint="art-4" alt="「9」のポスター" width="1200" height="1200"></button>
+      </div>
+
+      <div class="profile" id="about">
+        <h2>プロフィール</h2>
+        <p>7mn9です。いろいろやってる</p>
+      </div>
+    </section>
+
+    <section class="software" id="works">
+      <h2>つくったソフト</h2>
+      <ul>
+        <li><b>ToolboxRW</b> <span class="lamp wip">WIP</span></li>
+        <li><b>WinRust</b></li>
+        <li><b>RustTrumpet</b></li>
+        <li><b>Splat3Edit</b></li>
+      </ul>
+    </section>
+
+    <section class="memo" id="memo">
+      <h2>備忘録</h2>
+      <p>まだ何も書いていない。今はね！</p>
+      <ul class="notes"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <section id="links" data-needs-links hidden>
+      <h2>リンク</h2>
+      <ul class="links"></ul>
+    </section>
+    <div class="foot-row">
+      <img class="foot-logo" data-paint="foot-logo" alt="7mn9" width="419" height="132">
+      <a class="github" href="https://github.com/7mn9" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="viewer" aria-label="拡大表示">
+    <img alt="">
+    <button type="button" class="close">閉じる</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
