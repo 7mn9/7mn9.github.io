@@ -1,7 +1,8 @@
 :root {
   --hello: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Yu Gothic", sans-serif;
   --pop: "Ranobe POP v2", "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
-  --text-size: clamp(1.45rem, 2.8vw, 2.25rem);
+  --u: clamp(.5rem, 1.98vw, 1rem);
+  --text-size: clamp(1.125rem, 2.8vw, 2.25rem);
   --gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
@@ -35,7 +36,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   background: var(--hero-bg) var(--hero-image) center / cover;
   color: var(--hero-text);
   overflow: clip;
-  padding-bottom: 5rem;
+  padding-bottom: calc(5 * var(--u));
 }
 .nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.85rem, 2vw, 1.75rem); font-size: var(--text-size); padding: 1.25rem var(--gutter); font-weight: 700; }
 .nav a { padding: .4rem 0; text-underline-offset: .35em; text-decoration-thickness: 3px; }
@@ -53,8 +54,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   position: absolute;
   inset: 0;
   background: var(--paper) var(--logo) center / 87.3% auto no-repeat;
-  transform: translateX(calc(var(--x) * var(--shift, 1))) rotate(var(--r));
-  will-change: transform;
+  transform: translateX(var(--x)) rotate(var(--r));
   transition: transform .28s cubic-bezier(.2, 1.5, .4, 1);
 }
 .s1 { --paper: var(--strip-1); --x: -2.5%; --r: -1.2deg; clip-path: polygon(3% 5%, 97% 1%, 98% 25%, 2% 30%); }
@@ -88,29 +88,30 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   transform: rotate(-2deg);
   touch-action: manipulation;
 }
+.recut:active { transform: rotate(1deg); }
 
 @media (max-aspect-ratio: 4/5) {
   .stage { height: 61svh; }
-  .cut { --shift: 1.6; width: min(54svh, 195vw); rotate: -90deg; }
+  .cut { width: min(60svh, 195vw); rotate: -90deg; }
 }
 
 .posters, .software { position: relative; }
 .posters {
   background: var(--works-bg);
-  margin-top: -3rem;
-  padding: 8rem var(--gutter) 9rem;
-  clip-path: polygon(0 2rem, 9% .6rem, 17% 2.3rem, 31% 1rem, 38% 2.8rem, 55% .4rem, 63% 2rem, 78% .9rem, 86% 2.6rem, 100% .5rem, 100% 100%, 0 100%);
+  margin-top: calc(-3 * var(--u));
+  padding: calc(8 * var(--u)) var(--gutter) calc(9 * var(--u));
+  clip-path: polygon(0 calc(2 * var(--u)), 9% calc(.6 * var(--u)), 17% calc(2.3 * var(--u)), 31% var(--u), 38% calc(2.8 * var(--u)), 55% calc(.4 * var(--u)), 63% calc(2 * var(--u)), 78% calc(.9 * var(--u)), 86% calc(2.6 * var(--u)), 100% calc(.5 * var(--u)), 100% 100%, 0 100%);
 }
-.profile { margin-top: 7rem; scroll-margin-top: 3rem; }
+.profile { margin-top: calc(7 * var(--u)); scroll-margin-top: calc(3 * var(--u)); }
 .profile h2 { color: var(--works-head); }
-.software ul { list-style: none; padding: 0; margin-top: 2rem; }
+.software ul { list-style: none; padding: 0; margin-top: calc(2 * var(--u)); }
 .software li {
   position: relative;
   padding-left: 1.3em;
   line-height: 1.6;
   word-break: auto-phrase;
 }
-.software li + li { margin-top: .7rem; }
+.software li + li { margin-top: calc(.7 * var(--u)); }
 .software li::before {
   content: "";
   position: absolute;
@@ -128,10 +129,10 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   gap: .45em;
   margin-left: .5em;
   padding: .2em .7em .2em .55em;
-  border: 3px solid var(--about-text);
+  border: clamp(2px, .37vw, 3px) solid var(--about-text);
   background: #120808;
   color: #ffffff;
-  font-size: .62em;
+  font-size: max(.62em, .72rem);
   line-height: 1.3;
   vertical-align: .16em;
   rotate: -2deg;
@@ -183,9 +184,9 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .software {
   background: var(--about-bg);
   color: var(--about-text);
-  margin-top: -5rem;
-  padding: 7rem var(--gutter) 8rem;
-  clip-path: polygon(0 .5rem, 12% 2.6rem, 24% 1rem, 41% 3rem, 52% 1.2rem, 69% 2.4rem, 81% .3rem, 92% 2.2rem, 100% 1rem, 100% 100%, 0 100%);
+  margin-top: calc(-5 * var(--u));
+  padding: calc(7 * var(--u)) var(--gutter) calc(8 * var(--u));
+  clip-path: polygon(0 calc(.5 * var(--u)), 12% calc(2.6 * var(--u)), 24% var(--u), 41% calc(3 * var(--u)), 52% calc(1.2 * var(--u)), 69% calc(2.4 * var(--u)), 81% calc(.3 * var(--u)), 92% calc(2.2 * var(--u)), 100% var(--u), 100% 100%, 0 100%);
 }
 .software h2 { color: var(--about-head); }
 .software li,
@@ -195,7 +196,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   font-weight: 700;
 }
 .profile p {
-  margin-top: 2rem;
+  margin-top: calc(2 * var(--u));
   max-width: 30em;
   text-wrap: balance;
   word-break: auto-phrase;
@@ -205,25 +206,25 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   position: relative;
   background: var(--memo-bg);
   color: var(--memo-text);
-  margin-top: -3.5rem;
-  padding: 6.5rem var(--gutter) 7.5rem;
-  clip-path: polygon(0 1.2rem, 11% 2.9rem, 23% .7rem, 37% 2.2rem, 49% .4rem, 58% 2.6rem, 71% 1rem, 83% 3rem, 94% .9rem, 100% 2rem, 100% 100%, 0 100%);
+  margin-top: calc(-3.5 * var(--u));
+  padding: calc(6.5 * var(--u)) var(--gutter) calc(7.5 * var(--u));
+  clip-path: polygon(0 calc(1.2 * var(--u)), 11% calc(2.9 * var(--u)), 23% calc(.7 * var(--u)), 37% calc(2.2 * var(--u)), 49% calc(.4 * var(--u)), 58% calc(2.6 * var(--u)), 71% var(--u), 83% calc(3 * var(--u)), 94% calc(.9 * var(--u)), 100% calc(2 * var(--u)), 100% 100%, 0 100%);
 }
 .memo h2 { color: var(--memo-head); }
-.memo > p { margin-top: 2rem; }
+.memo > p { margin-top: calc(2 * var(--u)); }
 .notes { list-style: none; padding: 0; max-width: 40em; }
-.notes li { margin-top: 3rem; }
-.notes h3 { color: var(--memo-head); font: 400 clamp(1.75rem, 3.4vw, 2.75rem)/1.4 var(--pop); }
+.notes li { margin-top: calc(3 * var(--u)); }
+.notes h3 { color: var(--memo-head); font: 400 clamp(1.35rem, 3.4vw, 2.75rem)/1.4 var(--pop); }
 
 .foot {
   position: relative;
-  margin-top: -3.5rem;
+  margin-top: calc(-3.5 * var(--u));
   background: var(--foot-bg);
   color: var(--foot-text);
-  padding: 7.5rem var(--gutter) 4rem;
-  clip-path: polygon(0 2.2rem, 8% .5rem, 21% 2.8rem, 34% 1.1rem, 46% 2.4rem, 60% .3rem, 74% 3rem, 85% 1.3rem, 93% 2.5rem, 100% .8rem, 100% 100%, 0 100%);
+  padding: calc(7.5 * var(--u)) var(--gutter) calc(4 * var(--u));
+  clip-path: polygon(0 calc(2.2 * var(--u)), 8% calc(.5 * var(--u)), 21% calc(2.8 * var(--u)), 34% calc(1.1 * var(--u)), 46% calc(2.4 * var(--u)), 60% calc(.3 * var(--u)), 74% calc(3 * var(--u)), 85% calc(1.3 * var(--u)), 93% calc(2.5 * var(--u)), 100% calc(.8 * var(--u)), 100% 100%, 0 100%);
 }
-.links { list-style: none; padding: 0; margin: 1.5rem 0 5rem; }
+.links { list-style: none; padding: 0; margin: calc(1.5 * var(--u)) 0 calc(5 * var(--u)); }
 .links a {
   display: inline-block;
   padding: .35rem 0;
@@ -232,24 +233,15 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   text-underline-offset: .3em;
   text-decoration-thickness: 3px;
 }
-.foot-row { display: flex; align-items: center; gap: 1.75rem; }
-.foot-logo { display: block; width: 9rem; height: auto; }
+.foot-row { display: flex; align-items: center; gap: calc(1.75 * var(--u)); }
+.foot-logo { display: block; width: clamp(6.5rem, 17.8vw, 9rem); height: auto; }
 .github { display: block; }
-.github svg { display: block; width: 2.9rem; height: 2.9rem; fill: currentColor; }
+.github svg { display: block; width: clamp(2.1rem, 5.75vw, 2.9rem); height: clamp(2.1rem, 5.75vw, 2.9rem); fill: currentColor; }
 
 .viewer { border: 0; padding: 0; margin: auto; background: none; max-width: none; max-height: none; }
 .viewer::backdrop { background: var(--viewer-bg); }
 .viewer img { display: block; width: min(92vw, 82svh); height: auto; }
 .close { display: block; margin: 1rem auto 0; padding: .7rem 1.6rem; background: var(--strip-2); color: var(--logo-ink); font-weight: 700; }
-
-@media (max-width: 640px) {
-  .posters { padding-top: 6rem; padding-bottom: 7rem; }
-  .profile { margin-top: 3.5rem; }
-  .software { padding-top: 5rem; padding-bottom: 5.75rem; }
-  .memo { padding-top: 4.75rem; padding-bottom: 5.75rem; }
-  .profile p, .software ul, .memo > p { margin-top: 1.25rem; }
-  .foot { padding-top: 5.5rem; padding-bottom: 2.75rem; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
