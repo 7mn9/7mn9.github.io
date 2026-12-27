@@ -248,7 +248,37 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .viewer img { display: block; width: min(92vw, 100vh - 7.5rem); width: min(92vw, 100svh - 7.5rem); height: auto; }
 .close { display: block; margin: 1rem auto 0; padding: .7rem 1.6rem; background: var(--strip-2); color: var(--logo-ink); font-weight: 700; }
 
+.strip { animation: paste .4s cubic-bezier(.16, .9, .3, 1) backwards; }
+.s1 { --from: -130vmax; }
+.s2 { --from: 130vmax; animation-delay: .1s; }
+.s3 { --from: -130vmax; animation-delay: .2s; }
+.s4 { --from: 130vmax; animation-delay: .3s; }
+.s5 { --from: -130vmax; animation-delay: .4s; }
+@keyframes paste {
+  from { translate: var(--from) 0; }
+}
+
+.heart { animation: beat .6s ease-out .95s; }
+.heart ~ .heart { animation-delay: 1.07s; }
+@keyframes beat {
+  25% { scale: 1.28; }
+  50% { scale: .94; }
+  72% { scale: 1.12; }
+}
+
+.wall.wait .poster { opacity: 0; }
+.wall.stick .poster { animation: stick .32s cubic-bezier(.2, .8, .3, 1) backwards; }
+.wall.stick .p1 { --turn: -9deg; animation-delay: var(--wait); }
+.wall.stick .p2 { --turn: 10deg; animation-delay: calc(var(--wait) + .15s); }
+.wall.stick .p3 { --turn: -8deg; animation-delay: calc(var(--wait) + .3s); }
+.wall.stick .p4 { --turn: 9deg; animation-delay: calc(var(--wait) + .45s); }
+@keyframes stick {
+  from { opacity: 0; scale: 1.25; rotate: calc(var(--r) + var(--turn)); }
+  40% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .strip, .heart, .wall.stick .poster { animation: none; }
   html { scroll-behavior: auto; }
   .strip { transition: none; }
   .lamp.wip::before { animation: none; }

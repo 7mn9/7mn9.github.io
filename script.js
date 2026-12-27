@@ -4,18 +4,18 @@ const refreshIfUpdated = async () => {
     const page = location.pathname;
     const head = await fetch(page, { method: "HEAD", cache: "no-store" });
     const latest = head.ok && head.headers.get("last-modified");
-    const seen = localStorage.getItem("deploy");
+    const seen = localStorage.getItem("deploy" + page);
     if (!latest || latest === seen) return;
 
     const outdated = Date.parse(latest) - Date.parse(document.lastModified) > 1000;
     if (seen || outdated) {
       const files = [...document.querySelectorAll('link[rel="stylesheet"], script[src]')].map((el) => el.href || el.src);
       await Promise.all([page, ...files].map((url) => fetch(url, { cache: "reload" })));
-      localStorage.setItem("deploy", latest);
+      localStorage.setItem("deploy" + page, latest);
       location.reload();
       return;
     }
-    localStorage.setItem("deploy", latest);
+    localStorage.setItem("deploy" + page, latest);
   } catch {
   }
 };
@@ -53,6 +53,17 @@ recut.addEventListener("click", () => {
   });
   side = -side;
 });
+
+const wall = document.querySelector(".wall");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  wall.classList.add("wait");
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watcher.disconnect();
+    wall.style.setProperty("--wait", Math.max(0, 900 - performance.now()) + "ms");
+    wall.classList.replace("wait", "stick");
+  }, { threshold: .4 }).observe(wall);
+}
 
 const viewer = document.querySelector(".viewer");
 const big = viewer.querySelector("img");
