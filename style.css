@@ -53,7 +53,8 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   position: absolute;
   inset: 0;
   background: var(--paper) var(--logo) center / 87.3% auto no-repeat;
-  transform: translateX(var(--x)) rotate(var(--r));
+  transform: translateX(calc(var(--x) * var(--shift, 1))) rotate(var(--r));
+  will-change: transform;
   transition: transform .28s cubic-bezier(.2, 1.5, .4, 1);
 }
 .s1 { --paper: var(--strip-1); --x: -2.5%; --r: -1.2deg; clip-path: polygon(3% 5%, 97% 1%, 98% 25%, 2% 30%); }
@@ -85,12 +86,12 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   font-weight: 700;
   padding: .8rem 1.4rem;
   transform: rotate(-2deg);
+  touch-action: manipulation;
 }
-.recut:active { transform: rotate(1deg); }
 
 @media (max-aspect-ratio: 4/5) {
   .stage { height: 61svh; }
-  .cut { width: min(60svh, 195vw); rotate: -90deg; }
+  .cut { --shift: 1.6; width: min(54svh, 195vw); rotate: -90deg; }
 }
 
 .posters, .software { position: relative; }
@@ -240,6 +241,15 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .viewer::backdrop { background: var(--viewer-bg); }
 .viewer img { display: block; width: min(92vw, 82svh); height: auto; }
 .close { display: block; margin: 1rem auto 0; padding: .7rem 1.6rem; background: var(--strip-2); color: var(--logo-ink); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .posters { padding-top: 6rem; padding-bottom: 7rem; }
+  .profile { margin-top: 3.5rem; }
+  .software { padding-top: 5rem; padding-bottom: 5.75rem; }
+  .memo { padding-top: 4.75rem; padding-bottom: 5.75rem; }
+  .profile p, .software ul, .memo > p { margin-top: 1.25rem; }
+  .foot { padding-top: 5.5rem; padding-bottom: 2.75rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

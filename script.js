@@ -17,13 +17,27 @@ if (LINKS.length) {
 const strips = document.querySelectorAll(".strip");
 const recut = document.querySelector(".recut");
 recut.hidden = false;
+const cut = document.querySelector(".cut");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const touch = matchMedia("(pointer: coarse)");
+let side = 1;
 recut.addEventListener("click", () => {
-  let side = Math.random() < 0.5 ? -1 : 1;
-  strips.forEach((s) => {
-    s.style.setProperty("--x", side * (1 + Math.random() * 3) + "%");
+  strips.forEach((s, i) => {
+    const way = i % 2 ? -side : side;
+    s.style.setProperty("--x", way * (2 + Math.random() * 2) + "%");
     s.style.setProperty("--r", (Math.random() * 3 - 1.5) + "deg");
-    side = -side;
   });
+  side = -side;
+
+  if (calm.matches) return;
+  recut.animate(
+    ["-2deg", "4deg", "-6deg", "2deg", "-2deg"].map((r) => ({ transform: `rotate(${r})` })),
+    { duration: 320 });
+  if (touch.matches) {
+    cut.animate(
+      ["0 0", "9px -6px", "-8px 5px", "5px 4px", "-3px -2px", "0 0"].map((translate) => ({ translate })),
+      { duration: 360 });
+  }
 });
 
 const viewer = document.querySelector(".viewer");
