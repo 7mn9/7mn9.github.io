@@ -8,13 +8,15 @@
 
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:has(.viewer[open]) { overflow: hidden; }
 
 body {
   background: var(--foot-bg);
   color: var(--works-text);
   font: 500 1.125rem/1.8 var(--pop);
   overflow-x: clip;
+  overflow-wrap: anywhere;
 }
 
 h2, .shout {
@@ -29,6 +31,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; box-shadow: 0 0 0 4px var(--focus-edge); }
 
 .hero {
+  min-height: 100vh;
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -46,6 +49,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .cut {
   position: relative;
   display: block;
+  width: min(92vw, 140vh);
   width: min(92vw, 140svh);
   aspect-ratio: 480 / 200;
   flex: none;
@@ -87,12 +91,13 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
   padding: .8rem 1.4rem;
   transform: rotate(-2deg);
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .recut:active { transform: rotate(1deg); }
 
 @media (max-aspect-ratio: 4/5) {
-  .stage { height: 61svh; }
-  .cut { width: min(60svh, 195vw); rotate: -90deg; }
+  .stage { height: 61vh; height: 61svh; }
+  .cut { width: min(60vh, 195vw); width: min(60svh, 195vw); rotate: -90deg; }
 }
 
 .posters, .software { position: relative; }
@@ -235,12 +240,12 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 }
 .foot-row { display: flex; align-items: center; gap: calc(1.75 * var(--u)); }
 .foot-logo { display: block; width: clamp(6.5rem, 17.8vw, 9rem); height: auto; }
-.github { display: block; }
+.github { display: block; margin: -.4rem; padding: .4rem; }
 .github svg { display: block; width: clamp(2.1rem, 5.75vw, 2.9rem); height: clamp(2.1rem, 5.75vw, 2.9rem); fill: currentColor; }
 
 .viewer { border: 0; padding: 0; margin: auto; background: none; max-width: none; max-height: none; }
 .viewer::backdrop { background: var(--viewer-bg); }
-.viewer img { display: block; width: min(92vw, 82svh); height: auto; }
+.viewer img { display: block; width: min(92vw, 100vh - 7.5rem); width: min(92vw, 100svh - 7.5rem); height: auto; }
 .close { display: block; margin: 1rem auto 0; padding: .7rem 1.6rem; background: var(--strip-2); color: var(--logo-ink); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {

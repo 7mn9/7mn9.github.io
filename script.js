@@ -1,3 +1,29 @@
+const refreshIfUpdated = async () => {
+  if (!location.protocol.startsWith("http")) return;
+  try {
+    const page = location.pathname;
+    const head = await fetch(page, { method: "HEAD", cache: "no-store" });
+    const latest = head.ok && head.headers.get("last-modified");
+    const seen = localStorage.getItem("deploy");
+    if (!latest || latest === seen) return;
+
+    const outdated = Date.parse(latest) - Date.parse(document.lastModified) > 1000;
+    if (seen || outdated) {
+      const files = [...document.querySelectorAll('link[rel="stylesheet"], script[src]')].map((el) => el.href || el.src);
+      await Promise.all([page, ...files].map((url) => fetch(url, { cache: "reload" })));
+      localStorage.setItem("deploy", latest);
+      location.reload();
+      return;
+    }
+    localStorage.setItem("deploy", latest);
+  } catch {
+  }
+};
+refreshIfUpdated();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshIfUpdated();
+});
+
 const LINKS = [
 ];
 
@@ -22,7 +48,7 @@ recut.addEventListener("touchstart", () => {}, { passive: true });
 recut.addEventListener("click", () => {
   strips.forEach((s, i) => {
     const way = i % 2 ? -side : side;
-    s.style.setProperty("--x", way * (1 + Math.random() * 3) + "%");
+    s.style.setProperty("--x", way * (.8 + Math.random() * 1.4) + "%");
     s.style.setProperty("--r", (Math.random() * 3 - 1.5) + "deg");
   });
   side = -side;
